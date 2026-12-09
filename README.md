@@ -15,6 +15,34 @@ To complete this project, you will need to:
 * Create a new endpoint in the server.js file
 * Deploying your system
 
+## Deployed Endpoint
+
+The server is deployed on AWS Elastic Beanstalk:
+
+**Base URL:** http://udacity-cloud-full-project-dev.us-east-1.elasticbeanstalk.com
+
+**Filter an image:**
+
+```
+GET /filteredimage?image_url={{URL}}
+```
+
+Example:
+
+http://udacity-cloud-full-project-dev.us-east-1.elasticbeanstalk.com/filteredimage?image_url=https://picsum.photos/id/237/600/400.jpg
+
+```bash
+curl -o filtered.jpg "http://udacity-cloud-full-project-dev.us-east-1.elasticbeanstalk.com/filteredimage?image_url=https://picsum.photos/id/237/600/400.jpg"
+```
+
+Responses:
+
+| Status | When |
+|---|---|
+| `200` | Returns the filtered image (256x256, greyscale JPEG) |
+| `400` | `image_url` is missing or isn't a valid http(s) URL |
+| `422` | The URL couldn't be downloaded or isn't an image |
+
 ## Testing
 
 Successful URL responses should have a 200 code. Ensure that you include error codes for the scenario that someone uploads something other than an image and for other common errors.
